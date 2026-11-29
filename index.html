@@ -23,9 +23,6 @@
       <li><a href="#tentang">Tentang</a></li>
       <li><a href="#kontak">Kontak</a></li>
     </ul>
-    <button class="cart-btn" id="open-cart">
-      🛒 Keranjang <span class="cart-count" id="cart-count">0</span>
-    </button>
   </nav>
 </header>
 
@@ -148,64 +145,6 @@
     <button class="detail-close" id="detail-close">✕</button>
     <div id="detail-media-wrap"></div>
     <div class="detail-body" id="detail-body"></div>
-  </div>
-</div>
-
-<!-- CART DRAWER -->
-<div class="overlay" id="cart-overlay"></div>
-<div class="drawer" id="cart-drawer">
-  <div class="drawer-head">
-    <h2>Keranjang Anda</h2>
-    <button class="close-btn" id="close-cart">✕</button>
-  </div>
-  <div class="drawer-body" id="cart-body"></div>
-  <div class="drawer-foot">
-    <div class="total-row"><span>Total</span><span id="cart-total">Rp0</span></div>
-    <button class="btn-checkout" id="checkout-btn">Checkout</button>
-  </div>
-</div>
-
-<!-- CHECKOUT MODAL -->
-<div class="modal-overlay" id="checkout-overlay">
-  <div class="modal">
-
-    <!-- Step 1: data pelanggan + ringkasan -->
-    <div id="checkout-step-1">
-      <div class="step-dot"><span class="active"></span><span></span></div>
-      <h2>Konfirmasi pesanan</h2>
-      <p class="step-label">Cek pesanan jasa Anda dan isi data berikut.</p>
-
-      <div class="field">
-        <label for="cust-name">Nama Anda</label>
-        <input type="text" id="cust-name" placeholder="Nama untuk pesanan">
-      </div>
-      <div class="field">
-        <label for="cust-note">Catatan (opsional)</label>
-        <textarea id="cust-note" rows="2" placeholder="Contoh: brief singkat, tenggat waktu, dll"></textarea>
-      </div>
-
-      <div class="summary-list" id="summary-list"></div>
-      <div class="total-row"><span>Total Bayar</span><span id="modal-total">Rp0</span></div>
-
-      <button class="btn-full btn-primary" id="to-payment-btn">Lanjut ke Pembayaran</button>
-      <button class="btn-full btn-secondary" id="back-to-cart-btn">Kembali</button>
-    </div>
-
-    <!-- Step 2: QRIS -->
-    <div id="checkout-step-2" style="display:none;">
-      <div class="step-dot"><span class="active"></span><span class="active"></span></div>
-      <h2>Scan &amp; Bayar</h2>
-      <p class="step-label">Scan QRIS di bawah ini pakai aplikasi e-wallet atau m-banking Anda.</p>
-
-      <div class="qris-box">
-        <img src="assets/qris.jpg" alt="QRIS Sisi Kreatif">
-        <div class="amount" id="qris-total">Rp0</div>
-      </div>
-
-      <button class="btn-full btn-primary" id="confirm-paid-btn">Saya Sudah Bayar — Konfirmasi via WhatsApp</button>
-      <button class="btn-full btn-secondary" id="back-to-step1-btn">Kembali</button>
-    </div>
-
   </div>
 </div>
 
