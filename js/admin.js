@@ -14,11 +14,44 @@ function escapeHtml(str) {
 
 // ---------- AUTH ----------
 
+function showLoginMessage(text, isError) {
+  loginMsg.textContent = text;
+  loginMsg.className = isError ? "form-msg error" : "form-msg";
+}
+
+function describeLoginError(error) {
+  const msg = (error && error.message ? error.message : "").toLowerCase();
+  const status = error && error.status;
+  if (msg.includes("invalid login credentials")) {
+    return "Email atau kata sandi salah. Pastikan user ini ada di Supabase → Authentication → Users.";
+  }
+  if (msg.includes("email not confirmed")) {
+    return "Email belum dikonfirmasi. Di Supabase → Authentication → Users, klik user lalu pilih \"Confirm user\".";
+  }
+  if (msg.includes("failed to fetch") || msg.includes("networkerror") || msg.includes("load failed") || status === 0) {
+    return "Tidak bisa terhubung ke Supabase. Kemungkinan project Supabase sedang di-pause (buka dashboard Supabase → Restore project) atau koneksi internet bermasalah.";
+  }
+  if (status === 429 || msg.includes("rate limit")) {
+    return "Terlalu banyak percobaan login. Tunggu beberapa menit lalu coba lagi.";
+  }
+  return "Login gagal: " + (error && error.message ? error.message : "kesalahan tidak diketahui");
+}
+
 async function checkSession() {
-  const { data } = await supabaseClient.auth.getSession();
-  if (data.session) {
-    showDashboard();
-  } else {
+  if (!supabaseClient) {
+    showLogin();
+    showLoginMessage("Library Supabase gagal dimuat. Matikan ad-blocker / cek koneksi, lalu muat ulang halaman.", true);
+    return;
+  }
+  try {
+    const { data, error } = await supabaseClient.auth.getSession();
+    if (error || !data || !data.session) {
+      showLogin();
+    } else {
+      showDashboard();
+    }
+  } catch (err) {
+    console.error(err);
     showLogin();
   }
 }
@@ -36,36 +69,64 @@ function showDashboard() {
   loadReviewAdminList();
 }
 
+const loginBtn = document.getElementById("login-btn");
+
 loginForm.addEventListener("submit", async (e) => {
   e.preventDefault();
-  loginMsg.textContent = "Memeriksa…";
-  loginMsg.className = "form-msg";
+
+  if (!supabaseClient) {
+    showLoginMessage("Library Supabase gagal dimuat. Matikan ad-blocker / cek koneksi, lalu muat ulang halaman.", true);
+    return;
+  }
 
   const email = document.getElementById("email").value.trim();
   const password = document.getElementById("password").value;
 
+  if (!email || !password) {
+    showLoginMessage("Isi email dan kata sandi.", true);
+    return;
+  }
+
+  showLoginMessage("Memeriksa…", false);
+  loginBtn.disabled = true;
+
   try {
-    const { error } = await supabaseClient.auth.signInWithPassword({ email, password });
+    const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
 
     if (error) {
-      loginMsg.textContent = "Email atau kata sandi salah.";
-      loginMsg.className = "form-msg error";
+      console.error("Login error:", error);
+      showLoginMessage(describeLoginError(error), true);
       return;
     }
 
-    loginMsg.textContent = "";
+    if (!data || !data.session) {
+      showLoginMessage("Login tidak mengembalikan sesi. Coba lagi.", true);
+      return;
+    }
+
+    showLoginMessage("", false);
+    document.getElementById("password").value = "";
     showDashboard();
   } catch (err) {
     console.error(err);
-    loginMsg.textContent = "Tidak bisa terhubung ke server. Cek js/supabase-client.js (URL & key Supabase) dan koneksi internet Anda.";
-    loginMsg.className = "form-msg error";
+    showLoginMessage(describeLoginError(err), true);
+  } finally {
+    loginBtn.disabled = false;
   }
 });
 
 logoutBtn.addEventListener("click", async () => {
-  await supabaseClient.auth.signOut();
+  try { await supabaseClient.auth.signOut(); } catch (err) { console.error(err); }
   showLogin();
 });
+
+// Jika sesi berakhir/di-logout dari tab lain, kembali ke layar login
+if (supabaseClient) {
+  supabaseClient.auth.onAuthStateChange((event) => {
+    if (event === "SIGNED_OUT") showLogin();
+  });
+}
+
 
 // ---------- TABS ----------
 
