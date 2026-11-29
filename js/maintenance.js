@@ -9,7 +9,7 @@
 //   https://sisikreatif.web.id/?preview=1
 // (halaman admin.html tidak terpengaruh)
 // ============================================
-const MAINTENANCE_ON = true;
+const MAINTENANCE_ON = false;
 
 (function () {
   if (!MAINTENANCE_ON) return;
