@@ -94,7 +94,7 @@ header{
   height: 72px;
   width: auto;
   display: block;
-  margin: -8px 0 -8px -45px; /* geser kiri: menutup ruang transparan di file logo */
+  margin: -8px 0 -8px -37px; /* geser kiri: menutup ruang transparan di file logo */
   transform: translateY(8px);
 }
 
