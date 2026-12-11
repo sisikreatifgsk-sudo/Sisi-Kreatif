@@ -97,7 +97,7 @@ header{
   flex-shrink: 0;
   object-fit: contain;
   display: block;
-  margin: -8px 0 -8px -57px; /* geser kiri: menutup ruang transparan di file logo */
+  margin: -8px 0 -8px -35px; /* geser kiri: menutup ruang transparan di file logo */
   transform: translateY(8px);
 }
 
