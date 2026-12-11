@@ -93,8 +93,11 @@ header{
 .logo img{
   height: 72px;
   width: auto;
+  max-width: none;      /* cegah gambar terjepit jadi gepeng */
+  flex-shrink: 0;
+  object-fit: contain;
   display: block;
-  margin: -8px 0 -8px -37px; /* geser kiri: menutup ruang transparan di file logo */
+  margin: -8px 0 -8px -57px; /* geser kiri: menutup ruang transparan di file logo */
   transform: translateY(8px);
 }
 
