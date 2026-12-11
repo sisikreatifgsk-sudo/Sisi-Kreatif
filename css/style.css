@@ -80,9 +80,9 @@ header{
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 10px 28px;
-  max-width: var(--max-w);
-  margin: 0 auto;
+  padding: 10px clamp(8px, 5vw, 64px);
+  max-width: none;
+  margin: 0;
 }
 
 .logo{
@@ -94,7 +94,7 @@ header{
   height: 72px;
   width: auto;
   display: block;
-  margin: -8px 0;
+  margin: -8px 0 -8px -57px; /* geser kiri: menutup ruang transparan di file logo */
   transform: translateY(8px);
 }
 
@@ -696,6 +696,6 @@ footer{
   .admin-main{ grid-template-columns: 1fr; }
   .about-grid{ grid-template-columns: 1fr; }
   .nav-links{ display: none; }
-  .logo img{ height: 56px; }
+  .logo img{ height: 56px; margin-left: -44px; }
   .admin-tabs{ overflow-x: auto; }
 }
