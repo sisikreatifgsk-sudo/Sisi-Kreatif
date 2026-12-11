@@ -95,6 +95,7 @@ header{
   width: auto;
   display: block;
   margin: -8px 0;
+  transform: translateY(8px);
 }
 
 .nav-links{
