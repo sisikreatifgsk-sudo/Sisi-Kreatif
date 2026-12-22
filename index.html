@@ -4,12 +4,21 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sisi Kreatif — Studio Desain Grafis & Web</title>
-<meta name="description" content="Sisi Kreatif membantu brand tampil lebih kuat lewat desain grafis untuk media sosial dan pengembangan website.">
+<meta name="description" content="Sisi Kreatif membantu UMKM tampil rame lewat konten faceless, desain sosmed, dan website. Base Surabaya, melayani seluruh Indonesia.">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://api.fontshare.com">
 <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
+<style>
+.price{font-size:1.4rem; font-weight:700; margin:10px 0;}
+.price span{font-size:0.9rem; font-weight:400; opacity:0.7;}
+.service-card ul{padding-left:18px; margin:12px 0; line-height:1.6;}
+.service-card ul li{margin-bottom:6px;}
+.card img{width:100%; height:220px; object-fit:cover; display:block;}
+.card-body{padding:16px;}
+.review-grid .card-body p:first-child{font-size:1.1rem; letter-spacing:2px;}
+</style>
 <script src="js/maintenance.js"></script>
 </head>
 <body>
@@ -51,77 +60,59 @@
   </div>
 </section>
 
+<!-- LAYANAN -->
 <section class="section" id="layanan">
   <div class="wrap">
     <div class="section-head">
-      <div>
-        <span class="eyebrow">Yang kami kerjakan</span>
-        <h2>Paket Layanan</h2>
-      </div>
+      <div><span class="eyebrow">Yang kami kerjakan</span><h2>Paket Layanan</h2></div>
       <p>Harga transparan, tanpa biaya tersembunyi. Semua paket sudah termasuk revisi minor. Surabaya bisa ketemu langsung, luar kota full online.</p>
     </div>
-
     <div class="hscroll-wrap">
       <button class="hscroll-arrow left" data-target="services-list" aria-label="Geser ke kiri">‹</button>
       <div class="card-grid hscroll" id="services-list">
-
-        <!-- PAKET 1 -->
         <article class="service-card card">
           <img src="https://picsum.photos/seed/sisi-faceless/800/500" alt="Paket Faceless Starter">
           <div class="card-body">
             <span class="eyebrow">PALING DICARI UMKM</span>
             <h3>Faceless Starter</h3>
             <p class="price">Rp 1.500.000 <span>/ bulan</span></p>
-            <ul>
-              <li>12 konten faceless (8 Reels + 4 Feed)</li>
-              <li>Caption + hashtag + jadwal posting</li>
-              <li>Desain dari foto / bahan yang kamu punya</li>
-              <li>Revisi minor 2x per konten</li>
-              <li>Laporan insight bulanan</li>
-            </ul>
+            <ul><li>12 konten faceless (8 Reels + 4 Feed)</li><li>Caption + hashtag + jadwal posting</li><li>Desain dari foto / bahan yang kamu punya</li><li>Revisi minor 2x per konten</li><li>Laporan insight bulanan</li></ul>
             <p><small>Cocok untuk: Kuliner, Apotik, Toserba, Skincare, Shampo</small></p>
             <a href="https://wa.me/6289510579739?text=Halo%2C%20aku%20mau%20tanya%20Paket%20Faceless%20Starter" target="_blank" class="btn">Pilih Paket Ini</a>
           </div>
         </article>
-
-        <!-- PAKET 2 -->
         <article class="service-card card">
           <img src="https://picsum.photos/seed/sisi-growth/800/500" alt="Paket Growth">
           <div class="card-body">
             <span class="eyebrow">NAIK LEVEL</span>
             <h3>Growth + Take 1 Hari</h3>
             <p class="price">Rp 2.800.000 <span>/ bulan</span></p>
-            <ul>
-              <li>Semua di Paket Starter (16 konten)</li>
-              <li>1x take foto / video di lokasi (Surabaya)</li>
-              <li>1x sesi strategi konten 30 hari</li>
-              <li>Revisi minor 2x per konten</li>
-              <li>Prioritas WhatsApp (balas < 1x24 jam)</li>
-            </ul>
+            <ul><li>Semua di Paket Starter (16 konten)</li><li>1x take foto / video di lokasi (Surabaya)</li><li>1x sesi strategi konten 30 hari</li><li>Revisi minor 2x per konten</li><li>Prioritas WhatsApp (balas &lt; 1x24 jam)</li></ul>
             <p><small>Cocok untuk: Brand yang mau scale & butuh stok video asli</small></p>
             <a href="https://wa.me/6289510579739?text=Halo%2C%20aku%20mau%20tanya%20Paket%20Growth" target="_blank" class="btn">Pilih Paket Ini</a>
           </div>
         </article>
-
-        <!-- PAKET 3 -->
+        <article class="service-card card">
+          <img src="https://picsum.photos/seed/sisi-desain/800/500" alt="Desain Saja">
+          <div class="card-body">
+            <span class="eyebrow">PER PROYEK</span>
+            <h3>Desain Saja</h3>
+            <p class="price">Rp 750.000 <span>/ 10 desain</span></p>
+            <ul><li>10 desain feed / story</li><li>File PNG + file mentah</li><li>Revisi minor 2x</li><li>Pengerjaan 3-5 hari kerja</li></ul>
+            <a href="https://wa.me/6289510579739?text=Halo%2C%20mau%20tanya%20Desain%20Saja" target="_blank" class="btn">Pilih Paket Ini</a>
+          </div>
+        </article>
         <article class="service-card card">
           <img src="https://picsum.photos/seed/sisi-web/800/500" alt="Paket Website">
           <div class="card-body">
             <span class="eyebrow">ONE TIME PROJECT</span>
             <h3>Website Company Profile</h3>
             <p class="price">Mulai Rp 3.500.000 <span>/ proyek</span></p>
-            <ul>
-              <li>5-7 halaman (Home, Layanan, Portofolio, dll)</li>
-              <li>Desain custom, bukan template pasaran</li>
-              <li>Mobile-friendly + cepat</li>
-              <li>Revisi minor 2x selama pengerjaan</li>
-              <li>Gratis setting domain & hosting 1 bulan pertama</li>
-            </ul>
+            <ul><li>5-7 halaman (Home, Layanan, Portofolio, dll)</li><li>Desain custom, bukan template pasaran</li><li>Mobile-friendly + cepat</li><li>Revisi minor 2x selama pengerjaan</li><li>Gratis setting domain & hosting 1 bulan pertama</li></ul>
             <p><small>Cocok untuk: UMKM yang mau kelihatan profesional di Google</small></p>
             <a href="https://wa.me/6289510579739?text=Halo%2C%20aku%20mau%20tanya%20Website" target="_blank" class="btn">Diskusi Website</a>
           </div>
         </article>
-
       </div>
       <button class="hscroll-arrow right" data-target="services-list" aria-label="Geser ke kanan">›</button>
     </div>
@@ -129,59 +120,46 @@
   </div>
 </section>
 
+<!-- PORTOFOLIO 5 -->
 <section class="section" id="portofolio">
   <div class="wrap">
     <div class="section-head">
-      <div>
-        <span class="eyebrow">Hasil kerja kami</span>
-        <h2>Portofolio</h2>
-      </div>
-      <p>Contoh hasil kerja Sisi Kreatif. Klik untuk lihat detailnya. Foto di sini masih preview, akan diganti dengan proyek asli.</p>
+      <div><span class="eyebrow">Hasil kerja kami</span><h2>Portofolio</h2></div>
+      <p>Beberapa proyek yang sudah kami kerjakan. Klik untuk lihat detailnya.</p>
     </div>
     <div class="hscroll-wrap">
       <button class="hscroll-arrow left" data-target="portfolio-list" aria-label="Geser ke kiri">‹</button>
       <div class="card-grid hscroll" id="portfolio-list">
-        <article class="card">
-          <img src="https://picsum.photos/seed/poutcare/800/600" alt="Pout Care - Shampo Anak">
-          <div class="card-body"><h3>Pout Care - Shampo Anak</h3><p>Konten edukasi faceless: #poutfact + carousel produk. Fokus ke edukasi klorin & after-swim care, bukan katalog botol.</p><span class="eyebrow">Sosmed Management</span></div>
-        </article>
-        <article class="card">
-          <img src="https://picsum.photos/seed/kuliner-sby/800/600" alt="Kuliner Surabaya">
-          <div class="card-body"><h3>Kuliner Surabaya</h3><p>12 konten Reels faceless dari stok foto owner. Tanpa owner tampil kamera, tapi tetap kelihatan rame.</p><span class="eyebrow">Faceless Content</span></div>
-        </article>
-        <article class="card">
-          <img src="https://picsum.photos/seed/apotik/800/600" alt="Apotik">
-          <div class="card-body"><h3>Apotik & Kesehatan</h3><p>Ubah konten katalog obat jadi konten Mitos vs Fakta. Insight naik karena orang save & share.</p><span class="eyebrow">Edukasi Konten</span></div>
-        </article>
-        <article class="card">
-          <img src="https://picsum.photos/seed/toserba/800/600" alt="Toserba Bayi">
-          <div class="card-body"><h3>Toserba Produk Bayi</h3><p>Konten tips ibu-ibu + review produk, desain feed konsisten warna pastel.</p><span class="eyebrow">Desain Feed</span></div>
-        </article>
+        <article class="card"><img src="https://picsum.photos/seed/porto-1-poutcare/800/600" alt="Pout Care"><div class="card-body"><h3>Pout Care - Shampo Anak</h3><p>Konten edukasi #poutfact + carousel produk. Desain feed hijau pastel 4:5.</p><span class="eyebrow">Sosmed Management</span></div></article>
+        <article class="card"><img src="https://picsum.photos/seed/porto-2-kuliner/800/600" alt="Kuliner Surabaya"><div class="card-body"><h3>Kuliner Surabaya</h3><p>12 Reels faceless dari foto owner, tanpa owner tampil kamera.</p><span class="eyebrow">Faceless Content</span></div></article>
+        <article class="card"><img src="https://picsum.photos/seed/porto-3-apotik/800/600" alt="Apotik"><div class="card-body"><h3>Apotik Sehat</h3><p>Ubah katalog obat jadi konten Mitos vs Fakta, save & share naik.</p><span class="eyebrow">Edukasi Konten</span></div></article>
+        <article class="card"><img src="https://picsum.photos/seed/porto-4-toserba/800/600" alt="Toserba Bayi"><div class="card-body"><h3>Toserba Bayi</h3><p>Desain feed konsisten + konten tips ibu-ibu.</p><span class="eyebrow">Desain Feed</span></div></article>
+        <article class="card"><img src="https://picsum.photos/seed/porto-5-website/800/600" alt="Website Laundry"><div class="card-body"><h3>Website Laundry Surabaya</h3><p>Website company profile 5 halaman, ada tombol WA langsung, loading cepat.</p><span class="eyebrow">Website</span></div></article>
       </div>
       <button class="hscroll-arrow right" data-target="portfolio-list" aria-label="Geser ke kanan">›</button>
     </div>
   </div>
 </section>
 
+<!-- REVIEW 5 -->
 <section class="section" id="review">
   <div class="wrap">
-    <div class="section-head">
-      <div>
-        <span class="eyebrow">Kata klien kami</span>
-        <h2>Review</h2>
-      </div>
-    </div>
-
+    <div class="section-head"><div><span class="eyebrow">Kata klien kami</span><h2>Review</h2></div></div>
     <div class="hscroll-wrap">
       <button class="hscroll-arrow left" data-target="review-list" aria-label="Geser ke kiri">‹</button>
       <div class="review-grid hscroll" id="review-list">
-        <div class="empty-state">Memuat review…</div>
+        <article class="card"><div class="card-body"><p>★★★★★</p><p>"Kontennya rapi, aku gak perlu mikir ide lagi. Tinggal approve, langsung posting."</p><h3>Owner Kuliner - Surabaya</h3></div></article>
+        <article class="card"><div class="card-body"><p>★★★★★</p><p>"Awalnya takut karena gak mau tampil kamera, ternyata bisa faceless dan tetap rame."</p><h3>Owner Skincare</h3></div></article>
+        <article class="card"><div class="card-body"><p>★★★★★</p><p>"Revisinya cepet, komunikasinya enak. Web-nya juga jadi kelihatan profesional."</p><h3>Owner Laundry - Surabaya</h3></div></article>
+        <article class="card"><div class="card-body"><p>★★★★★</p><p>"Desain feed-nya konsisten, IG jadi kelihatan kayak brand besar."</p><h3>Owner Toserba Bayi</h3></div></article>
+        <article class="card"><div class="card-body"><p>★★★★★</p><p>"Enak bisa ketemu langsung di Surabaya buat bahas konsep, gak cuma via chat."</p><h3>Owner Apotik</h3></div></article>
       </div>
       <button class="hscroll-arrow right" data-target="review-list" aria-label="Geser ke kanan">›</button>
     </div>
   </div>
 </section>
 
+<!-- TENTANG -->
 <section class="section" id="tentang">
   <div class="wrap about-grid">
     <div>
@@ -217,7 +195,6 @@
   <a href="admin.html" style="color: var(--text-faint);">Admin</a>
 </footer>
 
-<!-- DETAIL MODAL (dipakai untuk layanan & portofolio) -->
 <div class="detail-overlay" id="detail-overlay">
   <div class="detail-modal" id="detail-modal">
     <button class="detail-close" id="detail-close">✕</button>
@@ -226,8 +203,20 @@
   </div>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="js/supabase-client.js"></script>
-<script src="js/main.js"></script>
+<script>
+// Tahun footer + panah scroll + tutup modal (pengganti main.js lama biar konten statis tidak tertimpa)
+document.getElementById('year').textContent = new Date().getFullYear();
+document.querySelectorAll('.hscroll-arrow').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    const target = document.getElementById(btn.dataset.target);
+    if(!target) return;
+    const dir = btn.classList.contains('left') ? -1 : 1;
+    target.scrollBy({left: dir * 320, behavior:'smooth'});
+  });
+});
+const overlay = document.getElementById('detail-overlay');
+document.getElementById('detail-close').addEventListener('click', ()=> overlay.style.display='none');
+overlay.addEventListener('click', (e)=>{ if(e.target===overlay) overlay.style.display='none'; });
+</script>
 </body>
 </html>
